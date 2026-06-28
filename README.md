@@ -97,18 +97,3 @@ WITH      ask ──> retrieve ──> model ──> verify ──> grounded? �
   vector store, and an LLM-as-judge — the *shape* is identical.
 - Telling a model to abstain helps but isn't reliable alone. That's exactly why the
   guard exists: don't trust, verify.
-
-## Files
-
-```
-without_loop.py                  the naive agent
-with_loop.py                     the looped agent
-example_generic.py               the guard on an unrelated domain (no model needed)
-groundcheck.py                   the generic, model-agnostic guard (importable + CLI)
-agent/llm.py                     real Anthropic backend + offline simulation
-agent/knowledge.py               tiny keyword retriever over knowledge_base/
-agent/verify.py                  thin wrapper over groundcheck for the demo loop
-knowledge_base/company_faq.md    the only source the demo agent may answer from
-skills/grounded-answers/         skill 1 — answer only from context
-skills/catch-hallucinations/     skill 2 — verify & catch, any domain
-```
