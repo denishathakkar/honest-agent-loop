@@ -39,9 +39,6 @@ class FakeLLM:
             return "Sure - you can reach the CEO directly at (415) 555-0142."
         return "Yes, that's fully supported on all plans."
 
-    def judge(self, answer: str, context: str) -> bool:
-        # Not used in fake mode (verify.py uses a heuristic instead).
-        raise NotImplementedError
 
 
 class RealLLM:
