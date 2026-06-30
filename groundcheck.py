@@ -126,7 +126,8 @@ def guard(answer: str, context: str, judge=None,
 def _read(value: str) -> str:
     """Allow --answer/--context to be literal text or @path-to-file."""
     if value.startswith("@"):
-        return open(value[1:], encoding="utf-8").read()
+        with open(value[1:], encoding="utf-8") as f:
+            return f.read()
     return value
 
 

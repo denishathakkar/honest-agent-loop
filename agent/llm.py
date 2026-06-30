@@ -70,7 +70,7 @@ class RealLLM:
         )
         user = f"CONTEXT:\n{context or '(no sources retrieved)'}\n\nANSWER:\n{answer}"
         verdict = self.generate(system, user).upper()
-        return "SUPPORTED" in verdict and "UNSUPPORTED" not in verdict
+        return verdict == "SUPPORTED"
 
 
 def get_llm():

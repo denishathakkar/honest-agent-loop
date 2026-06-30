@@ -25,10 +25,11 @@ def _tokens(text: str) -> set[str]:
 def load_kb(kb_dir: str) -> list[str]:
     lines: list[str] = []
     for path in sorted(glob.glob(os.path.join(kb_dir, "*.md"))):
-        for raw in open(path, encoding="utf-8"):
-            line = raw.strip().lstrip("-* ").strip()
-            if line and not line.startswith("#"):
-                lines.append(line)
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.strip().lstrip("-* ").strip()
+                if line and not line.startswith("#"):
+                    lines.append(line)
     return lines
 
 
